@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info: { title: Transaction API, version: "1.0" }
+servers:
+  - url: http://localhost:7073/api
+paths:
+  /transactions:
+    get:
+      operationId: listTransactions
+      parameters:
+        - { name: accountId, in: query, schema: { type: string } }
+      responses:
+        "200": { description: Matching transactions, newest first }
+  /transactions/{id}:
+    get:
+      operationId: getTransaction
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: The transaction }
+        "404": { description: Transaction not found }

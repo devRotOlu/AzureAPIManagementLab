@@ -1,0 +1,71 @@
+openapi: 3.0.3
+info:
+  title: Customer API
+  version: "1.0"
+servers:
+  - url: http://localhost:7071/api
+paths:
+  /customers:
+    get:
+      operationId: listCustomers
+      summary: List customers
+      responses:
+        "200":
+          description: All customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Customer"
+    post:
+      operationId: createCustomer
+      summary: Create a customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCustomerRequest"
+      responses:
+        "201":
+          description: Customer created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+        "400":
+          description: Missing or invalid fields
+  /customers/{id}:
+    get:
+      operationId: getCustomer
+      summary: Get one customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+        "404":
+          description: Customer not found
+components:
+  schemas:
+    Customer:
+      type: object
+      properties:
+        id: { type: string, example: C001 }
+        fullName: { type: string, example: Ada Obi }
+        email: { type: string, example: ada@example.com }
+    CreateCustomerRequest:
+      type: object
+      required: [fullName, email]
+      properties:
+        fullName: { type: string }
+        email: { type: string }
